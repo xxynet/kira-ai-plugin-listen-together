@@ -1,0 +1,185 @@
+{
+  "info_intro": {
+    "type": "info",
+    "name": "About",
+    "hint": "All sessions share one Aura Music room. See README for identity modes.",
+    "level": "info",
+    "locales": {
+      "zh": {
+        "name": "说明",
+        "hint": "所有会话共用一个 Aura Music 房间。身份模式见 README。"
+      }
+    }
+  },
+  "server_url": {
+    "type": "string",
+    "name": "Aura Music URL",
+    "default": "",
+    "hint": "Aura Music base URL, for example https://music.example.com or http://127.0.0.1:5237",
+    "locales": {
+      "zh": {
+        "name": "Aura Music 地址",
+        "hint": "Aura Music 服务根地址，例如 https://music.example.com 或 http://127.0.0.1:5237"
+      }
+    }
+  },
+  "room_id": {
+    "type": "string",
+    "name": "Room ID",
+    "default": "",
+    "hint": "Shared room id used by every session. Letters, digits, hyphen, underscore, length 3-64.",
+    "locales": {
+      "zh": {
+        "name": "房间号",
+        "hint": "所有会话共用的房间号。仅允许字母、数字、连字符和下划线，长度 3-64。"
+      }
+    }
+  },
+  "identity": {
+    "type": "string",
+    "name": "Identity",
+    "default": "account",
+    "options": ["account", "guest"],
+    "hint": "account logs in with a normal Aura Music user. guest joins without credentials and can only do what the host allows guests to do.",
+    "locales": {
+      "zh": {
+        "name": "身份模式",
+        "hint": "account 使用普通登录账号加入。guest 不携带凭据，能力取决于房主给游客的权限。",
+        "option.account": "登录账号",
+        "option.guest": "游客"
+      },
+      "en": {
+        "option.account": "Logged-in account",
+        "option.guest": "Guest"
+      }
+    }
+  },
+  "username": {
+    "type": "string",
+    "name": "Username or Email",
+    "default": "",
+    "hint": "Used when identity is account. Ignored in guest mode.",
+    "locales": {
+      "zh": {
+        "name": "用户名或邮箱",
+        "hint": "账号模式使用。游客模式会忽略此项。"
+      }
+    }
+  },
+  "password": {
+    "type": "sensitive",
+    "name": "Password",
+    "default": "",
+    "hint": "Used when identity is account and no agent token is set.",
+    "locales": {
+      "zh": {
+        "name": "密码",
+        "hint": "账号模式且未填写 Agent token 时使用。"
+      }
+    }
+  },
+  "agent_token": {
+    "type": "sensitive",
+    "name": "Agent Token",
+    "default": "",
+    "hint": "Optional revocable aura_agt_ token from Aura Music. When set, username and password are not required.",
+    "locales": {
+      "zh": {
+        "name": "Agent Token",
+        "hint": "可选。Aura Music 签发的可撤销 aura_agt_ token。填写后不必再保存密码。"
+      }
+    }
+  },
+  "display_name": {
+    "type": "string",
+    "name": "Guest Display Name",
+    "default": "KiraAI",
+    "hint": "Shown in the room member list in guest mode. Logged-in users always appear under their Aura Music username.",
+    "locales": {
+      "zh": {
+        "name": "游客显示名",
+        "hint": "游客模式在房间成员列表中显示的名字。登录用户始终显示 Aura Music 用户名。"
+      }
+    }
+  },
+  "allowed_sessions": {
+    "type": "multi_select",
+    "name": "Allowed Sessions",
+    "default": [],
+    "source": "session",
+    "hint": "Leave empty to allow every session. Otherwise only the selected sessions can use listen-together tools.",
+    "locales": {
+      "zh": {
+        "name": "允许的会话",
+        "hint": "留空表示所有会话可用。否则只有选中的会话能使用一起听歌工具。"
+      }
+    }
+  },
+  "auto_connect": {
+    "type": "switch",
+    "name": "Auto Connect",
+    "default": true,
+    "hint": "Connect to the configured room when the plugin starts.",
+    "locales": {
+      "zh": {
+        "name": "自动连接",
+        "hint": "插件启动后自动连接配置的房间。"
+      }
+    }
+  },
+  "command_timeout": {
+    "type": "float",
+    "name": "Command Timeout",
+    "default": 5,
+    "hint": "Seconds to wait for a command acknowledgement or matching room state.",
+    "locales": {
+      "zh": {
+        "name": "命令超时",
+        "hint": "等待命令回执或房间状态匹配的秒数。"
+      }
+    }
+  },
+  "allow_remove": {
+    "type": "switch",
+    "name": "Allow Removing Songs",
+    "default": true,
+    "hint": "When off, KiraAI cannot delete songs from the queue.",
+    "locales": {
+      "zh": {
+        "name": "允许删歌",
+        "hint": "关闭后，KiraAI 不能从队列中删除歌曲。"
+      }
+    }
+  },
+  "announce_track_change": {
+    "type": "string",
+    "name": "Announce Track Changes",
+    "default": "off",
+    "options": ["off", "notice"],
+    "hint": "off keeps track changes silent unless someone asks. notice publishes a notice to the announce session when the current song changes.",
+    "locales": {
+      "zh": {
+        "name": "切歌通知",
+        "hint": "off 表示只在被问到时谈论歌曲。notice 表示当前歌曲变化时向指定会话发送通知。",
+        "option.off": "关闭",
+        "option.notice": "通知会话"
+      },
+      "en": {
+        "option.off": "Off",
+        "option.notice": "Notify session"
+      }
+    }
+  },
+  "announce_session": {
+    "type": "session_select",
+    "name": "Announce Session",
+    "default": "",
+    "hint": "Session that receives track-change notices when announcements are enabled.",
+    "locales": {
+      "zh": {
+        "name": "通知会话",
+        "hint": "开启切歌通知后，接收通知的会话。"
+      }
+    }
+  }
+}

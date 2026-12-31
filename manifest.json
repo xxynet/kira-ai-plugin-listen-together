@@ -1,0 +1,16 @@
+{
+  "display_name": "Listen Together",
+  "plugin_id": "kira-ai-plugin-listen-together",
+  "version": "1.0.0",
+  "core_version": ">=3.0.0",
+  "author": "xxynet",
+  "description": "Join an Aura Music room so KiraAI can search, queue, and control playback with users.",
+  "tags": ["music", "aura-music", "listen-together"],
+  "repo": "https://github.com/xxynet/kira-ai-plugin-listen-together",
+  "locales": {
+    "zh": {
+      "display_name": "一起听歌",
+      "description": "让 KiraAI 加入 Aura Music 房间，和用户一起搜歌、点歌并控制播放。"
+    }
+  }
+}
